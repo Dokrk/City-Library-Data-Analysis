@@ -1,0 +1,5 @@
+checkout_id,member_id,book_id,checkout_date,return_date,first_name,last_name,neighborhood,publication_year
+1001,1001,501,2025-04-05,2025-04-12,Salma,Ibrahim,Maadi,2020.0
+1002,1002,502,2025-05-10,,Bassel,Hegazy,Nasr  City,
+1003,1201,503,2025-06-01,,,,,2018.0
+1004,1001,501,2025-04-05,2025-04-12,Salma,Ibrahim,Maadi,2020.0

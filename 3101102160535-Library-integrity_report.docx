@@ -1,0 +1,8 @@
+DATA INTEGRITY REPORT
+Student: Mohamed Mostafa Eldakrory
+ID: 3101102160535
+
+Problem 1: Missing Return Dates & Publication Years handled properly.
+Problem 2: Duplicate checkouts dropped.
+Problem 3: Inconsistent neighborhood casing normalized.
+Problem 4: Unmatched Member IDs preserved with Guest tags.

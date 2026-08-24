@@ -1,0 +1,41 @@
+====================================================================
+CITY LIBRARY AFTER-SCHOOL PROGRAM - SQL ANSWERS & REFLECTION
+Student Name: Mohamed Mostafa Eldakrory
+Student ID: 3101102160535
+====================================================================
+
+--- QUESTION 1: How much is each member borrowing? ---
+SQL Query:
+SELECT m.member_id, m.first_name, m.last_name, COUNT(c.checkout_id) AS checkout_count
+FROM members m LEFT JOIN checkouts c ON m.member_id = c.member_id
+GROUP BY m.member_id, m.first_name, m.last_name ORDER BY m.member_id;
+
+--- QUESTION 2: Which books match a chosen author pattern? ---
+SQL Query:
+SELECT book_id, title, author FROM books WHERE author LIKE 'S%' ORDER BY book_id;
+
+--- QUESTION 3: What are the most popular books? ---
+SQL Query:
+SELECT b.book_id, b.title, COUNT(c.checkout_id) AS checkout_count
+FROM checkouts c JOIN books b ON c.book_id = b.book_id
+GROUP BY b.book_id, b.title ORDER BY checkout_count DESC, b.book_id ASC LIMIT 5;
+
+--- QUESTION 4: Who are the most active readers? ---
+SQL Query:
+SELECT m.member_id, m.first_name, m.last_name, COUNT(c.checkout_id) AS total_borrowed
+FROM checkouts c JOIN members m ON c.member_id = m.member_id
+GROUP BY m.member_id, m.first_name, m.last_name ORDER BY total_borrowed DESC LIMIT 10;
+
+--- QUESTION 5: What does a neighborhood's activity look like further back in time? ---
+SQL Query:
+SELECT c.checkout_id, c.member_id, m.first_name, m.last_name, m.neighborhood, c.book_id, c.checkout_date
+FROM checkouts c JOIN members m ON c.member_id = m.member_id
+WHERE TRIM(LOWER(m.neighborhood)) = 'maadi' ORDER BY c.checkout_date DESC LIMIT 10 OFFSET 10;
+
+====================================================================
+REFLECTION: WEB PAGE VS. API AS DATA SOURCES
+====================================================================
+Web scraping requires parsing unformatted HTML structures vulnerable to layout redesigns, 
+whereas APIs/Databases provide structured, type-validated data schemas. 
+HTML signups introduced missing return dates and non-registered member IDs (e.g. ID 1201), 
+requiring data cleaning before merging.
